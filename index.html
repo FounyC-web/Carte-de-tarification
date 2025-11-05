@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de tarification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .pricing {
+            width: 300px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 28px;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+         .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Container pour plusieurs cartes */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="cartes-container" class="pricing-container">
+        <!-- Les cartes seront générées par JavaScript -->
+    </div>
+
+    <script>
+        // Classe pour créer une carte personnalisable
+        class Carte {
+            constructor(titre, prix, caracteristiques, texteBouton = "Démarrer l'essai") {
+                this.titre = titre;
+                this.prix = prix;
+                this.caracteristiques = Array.isArray(caracteristiques) ? caracteristiques : [];
+                this.texteBouton = texteBouton;
+            }
+
+            genererHTML() {
+                const featuresHTML = this.caracteristiques
+                    .map(feature => `<li>${feature}</li>`)
+                    .join('');
+
+                return `
+                 <div class="pricing">
+                        <h2 class="title">${this.titre}</h2>
+                        <p class="price">${this.prix}</p>
+                        <ul class="features">
+                            ${featuresHTML}
+                        </ul>
+                        <button class="btn">${this.texteBouton}</button>
+                    </div>
+                `;
+            }
+
+            afficher(container) {
+                container.innerHTML += this.genererHTML();
+            }
+        }
+
+        // Fonction utilitaire pour créer et afficher une carte
+        function creerCarte(titre, prix, caracteristiques, texteBouton) {
+            const carte = new Carte(titre, prix, caracteristiques, texteBouton);
+            const container = document.getElementById('cartes-container');
+            carte.afficher(container);
+        }
+
+        // Exemple d'utilisation - créer plusieurs cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carte 1 - Forfait de base
+            creerCarte(
+                "Forfait de base",
+                "9,99 $/mois",
+                [
+                    "1 Go de stockage",
+                    "Assistance de base",
+                    "Toutes les fonctionnalités principales"
+                ],
+                "Démarrer l'essai"
+            );
+
+            // Carte 2 - Forfait professionnel
+            creerCarte(
+                "Forfait professionnel",
+                "29,99 $/mois",
+                [
+                    "10 Go de stockage",
+                    "Assistance prioritaire",
+                    "Toutes les fonctionnalités avancées",
+                    "Support 24/7"
+                ],
+                "Choisir ce plan"
+            );
+
+            // Carte 3 - Forfait entreprise
+            creerCarte(
+                "Forfait entreprise",
+                "99,99 $/mois",
+                [
+                    "Stockage illimité",
+                    "Assistance dédiée",
+                    "Fonctionnalités premium",
+                    "Support 24/7",
+                    "Gestion d'équipe"
+                ],
+                "Nous contacter"
+            );
+        });
+    </script>
+</body>
+</html>
